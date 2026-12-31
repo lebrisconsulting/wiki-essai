@@ -1,0 +1,61 @@
+---
+type: ServiceRendu
+title: Astreinte de nuit
+description: Service qui prend le relais du support client entre 20 h et 8 h.
+x-socle-assertions:
+- key: I01
+  property: dureeConservation
+  kind: declared
+  value: P12M
+  valid_from: 2026-06-01
+  evidence:
+  - source: compte-rendu-astreinte
+    locator: 'ligne 8 : « La fiche du service prévoit de garder ses journaux 12 mois depuis le 1er juin
+      2026. »'
+    stance: supports
+    revision: sha256:8d8c0d68d47adb3b974f1e3e264e69a103e20475709841c2a2df7400c13623ae
+- key: I02
+  property: soumisA
+  kind: observed
+  target: exigences/EX-2
+  evidence:
+  - source: compte-rendu-astreinte
+    locator: 'ligne 12 : « Mesure du 14 décembre 2026 : la première réponse aux tickets critiques a pris
+      4 heures en moyenne, au lieu des 2 heures exigées. »'
+    stance: supports
+    revision: sha256:8d8c0d68d47adb3b974f1e3e264e69a103e20475709841c2a2df7400c13623ae
+- key: I03
+  property: satisfait
+  kind: observed
+  target: exigences/EX-2
+  valid_from: 2026-12-14
+  evidence:
+  - source: compte-rendu-astreinte
+    locator: 'ligne 12 : « Mesure du 14 décembre 2026 : la première réponse aux tickets critiques a pris
+      4 heures en moyenne, au lieu des 2 heures exigées. »'
+    stance: contradicts
+    revision: sha256:8d8c0d68d47adb3b974f1e3e264e69a103e20475709841c2a2df7400c13623ae
+- key: I04
+  property: soumisA
+  kind: derived
+  target: exigences/EX-4
+  valid_from: 2027-01-01
+  evidence:
+  - source: compte-rendu-astreinte
+    locator: 'ligne 17 : « À partir du 1er janvier 2027, tout appel de nuit doit être consigné dans un
+      ticket avant 9 h. »'
+    stance: supports
+    revision: sha256:8d8c0d68d47adb3b974f1e3e264e69a103e20475709841c2a2df7400c13623ae
+sources:
+- id: compte-rendu-astreinte
+  resource: /raw/compte-rendu-astreinte.md
+x-socle-classification: interne
+generated:
+  by: wikiia-import/mistral-large-4-0
+  at: 2026-12-31T12:12:14Z
+---
+> L'astreinte de nuit prend le relais du support client entre 20 h et 8 h.
+
+> La fiche du service prévoit de garder ses journaux 12 mois depuis le 1er juin 2026.
+
+> Mesure du 14 décembre 2026 : la première réponse aux tickets critiques a pris 4 heures en moyenne, au lieu des 2 heures exigées.
