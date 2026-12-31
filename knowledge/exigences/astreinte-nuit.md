@@ -14,6 +14,17 @@ x-socle-assertions:
       2026. »'
     stance: supports
     revision: sha256:8d8c0d68d47adb3b974f1e3e264e69a103e20475709841c2a2df7400c13623ae
+- key: I05
+  property: dureeConservation
+  kind: prescribed
+  value: P6M
+  valid_from: 2027-01-01
+  evidence:
+  - source: note-conservation-6-mois
+    locator: 'ligne 5 : « À partir du 1er janvier 2027, les journaux de l''astreinte de nuit doivent être
+      conservés 6 mois. »'
+    stance: supports
+    revision: sha256:349ca003e58eb13df72576c53075fd9ef1f38568aeac3e8889f5e32729024884
 - key: I02
   property: soumisA
   kind: observed
@@ -62,6 +73,8 @@ sources:
   resource: /raw/note-conservation-24-mois.md
 - id: compte-rendu-astreinte
   resource: /raw/compte-rendu-astreinte.md
+- id: note-conservation-6-mois
+  resource: /raw/note-conservation-6-mois.md
 x-socle-classification: interne
 generated:
   by: claude/essai-lot-a1
@@ -70,6 +83,9 @@ verified:
 - by: human:rapidoo
   at: 2026-12-31T14:01:27Z
   x-socle-content-hash: sha256:0d39fd8e969628037f779dc7257f4fac206ad77a8bca2991515d3691d4a5c320
+- by: human:rapidoo
+  at: 2026-12-31T16:47:18Z
+  x-socle-content-hash: sha256:9eacb8df1c756d6a2b255ebf343c7bfdb427fd0117536675919e16f5c44ef8ce
 ---
 > À partir du 1er janvier 2027, les journaux de l'astreinte de nuit doivent être conservés 24 mois.
 
@@ -78,3 +94,5 @@ verified:
 > La fiche du service prévoit de garder ses journaux 12 mois depuis le 1er juin 2026.
 
 > Mesure du 14 décembre 2026 : la première réponse aux tickets critiques a pris 4 heures en moyenne, au lieu des 2 heures exigées.
+
+> À partir du 1er janvier 2027, les journaux de l'astreinte de nuit doivent être conservés 6 mois.
