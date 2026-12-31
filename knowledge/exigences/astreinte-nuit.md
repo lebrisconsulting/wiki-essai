@@ -70,6 +70,9 @@ verified:
 - by: human:rapidoo
   at: 2026-12-31T14:01:27Z
   x-socle-content-hash: sha256:0d39fd8e969628037f779dc7257f4fac206ad77a8bca2991515d3691d4a5c320
+- by: human:rapidoo
+  at: 2026-12-31T16:47:18Z
+  x-socle-content-hash: sha256:9eacb8df1c756d6a2b255ebf343c7bfdb427fd0117536675919e16f5c44ef8ce
 ---
 > L'astreinte de nuit prend le relais du support client entre 20 h et 8 h.
 
