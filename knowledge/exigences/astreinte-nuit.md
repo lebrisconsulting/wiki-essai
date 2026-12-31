@@ -53,6 +53,10 @@ x-socle-classification: interne
 generated:
   by: wikiia-import/mistral-large-4-0
   at: 2026-12-31T12:12:14Z
+verified:
+- by: human:rapidoo
+  at: 2026-12-31T14:01:27Z
+  x-socle-content-hash: sha256:0d39fd8e969628037f779dc7257f4fac206ad77a8bca2991515d3691d4a5c320
 ---
 > L'astreinte de nuit prend le relais du support client entre 20 h et 8 h.
 
