@@ -35,6 +35,17 @@ x-socle-assertions:
       4 heures en moyenne, au lieu des 2 heures exigées. »'
     stance: contradicts
     revision: sha256:8d8c0d68d47adb3b974f1e3e264e69a103e20475709841c2a2df7400c13623ae
+- key: I06
+  property: dureeConservation
+  kind: prescribed
+  value: P24M
+  valid_from: 2027-01-01
+  evidence:
+  - source: note-conservation-24-mois
+    locator: 'ligne 5 : « À partir du 1er janvier 2027, les journaux de l''astreinte de nuit doivent être
+      conservés 24 mois. »'
+    stance: supports
+    revision: sha256:bbd822d575dd71b509f926def172d3da6ed30276049403bf456d00c2f5227a07
 - key: I04
   property: soumisA
   kind: derived
@@ -47,17 +58,21 @@ x-socle-assertions:
     stance: supports
     revision: sha256:8d8c0d68d47adb3b974f1e3e264e69a103e20475709841c2a2df7400c13623ae
 sources:
+- id: note-conservation-24-mois
+  resource: /raw/note-conservation-24-mois.md
 - id: compte-rendu-astreinte
   resource: /raw/compte-rendu-astreinte.md
 x-socle-classification: interne
 generated:
-  by: wikiia-import/mistral-large-4-0
-  at: 2026-12-31T12:12:14Z
+  by: claude/essai-lot-a1
+  at: 2026-12-31T14:30:00Z
 verified:
 - by: human:rapidoo
   at: 2026-12-31T14:01:27Z
   x-socle-content-hash: sha256:0d39fd8e969628037f779dc7257f4fac206ad77a8bca2991515d3691d4a5c320
 ---
+> À partir du 1er janvier 2027, les journaux de l'astreinte de nuit doivent être conservés 24 mois.
+
 > L'astreinte de nuit prend le relais du support client entre 20 h et 8 h.
 
 > La fiche du service prévoit de garder ses journaux 12 mois depuis le 1er juin 2026.
