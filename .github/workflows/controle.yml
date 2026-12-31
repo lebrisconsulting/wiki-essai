@@ -6,7 +6,7 @@ permissions:
   contents: read
 
 env:
-  WIKIIA: git+https://github.com/lebrisconsulting/wikiIA@53be3c05dbe0a1a95ae8ce78c3de8d4943ca82bb
+  WIKIIA_COMMIT: 7379eace1a51ae09f91021c24244b59dc1291283
 
 jobs:
   controle:
@@ -16,16 +16,27 @@ jobs:
         with:
           fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha }}
+      # Le code de wikiIA est privé : clé de déploiement en lecture seule, sur ce dépôt-là
+      - uses: actions/checkout@v4
+        with:
+          repository: lebrisconsulting/wikiIA
+          ref: ${{ env.WIKIIA_COMMIT }}
+          ssh-key: ${{ secrets.WIKIIA_DEPLOY_KEY }}
+          path: .wikiia
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install "wikiia[lokf] @ $WIKIIA"
+      - run: pip install './.wikiia[lokf]' && rm -rf .wikiia
       - run: wikiia check knowledge --packs packs --lokf
+      # Les contrôles suivants tournent même si le précédent échoue : tout est signalé en une fois
       - name: Refuser une validation fabriquée
+        if: ${{ !cancelled() }}
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
         run: |
           git worktree add --detach "$RUNNER_TEMP/base" "$(git merge-base "$BASE" HEAD)"
           wikiia guard "$RUNNER_TEMP/base/knowledge" knowledge
       - name: Refuser une contradiction née de la fusion
+        if: ${{ !cancelled() }}
         run: wikiia check-merge knowledge --base "origin/$GITHUB_BASE_REF"
