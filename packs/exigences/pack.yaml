@@ -1,0 +1,20 @@
+name: exigences
+version: "0.1"
+core: "0.1"
+description: Ce qu'une organisation s'impose, et les services qui y répondent.
+types: [Exigence, ServiceRendu]
+properties:
+  - name: dureeConservation
+    description: Durée de conservation, au format ISO 8601 (P12M).
+    domain: [Exigence, ServiceRendu]
+    cardinality: one
+  - name: soumisA
+    description: Le service relève de l'exigence. Ne dit pas s'il la satisfait.
+    domain: [ServiceRendu]
+    range: Exigence
+    inverse: sAppliqueA
+  - name: satisfait
+    description: Le service satisfait l'exigence, preuve à l'appui.
+    domain: [ServiceRendu]
+    range: Exigence
+    inverse: satisfaitePar

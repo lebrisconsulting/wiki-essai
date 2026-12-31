@@ -1,0 +1,16 @@
+name: projet-logiciel
+version: "0.1"
+core: "0.1"
+description: Composants d'un logiciel, tickets et corrections.
+types: [Composant, Ticket]
+properties:
+  - name: corrige
+    description: Le composant contient la correction du ticket.
+    domain: [Composant]
+    range: Ticket
+    inverse: corrigePar
+  - name: dependDe
+    description: Le composant a besoin d'un autre pour fonctionner.
+    domain: [Composant]
+    range: Composant
+    inverse: utilisePar

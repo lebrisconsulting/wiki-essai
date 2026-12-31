@@ -1,0 +1,10 @@
+# Questions de compétence, rejouées par `wikiia check --questions` sur examples/knowledge.
+- id: Q1
+  question: Quelles exigences sont satisfaites au 30 décembre 2026 ?
+  entity_type: Exigence
+  property: satisfait
+  as_of: 2026-12-30
+  expected:
+    exigences/EX-1: {exigences/support: conflicting}
+    exigences/EX-2: {exigences/support: covered}
+    exigences/EX-3: unknown

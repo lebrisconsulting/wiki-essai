@@ -1,0 +1,28 @@
+# Ouvre la pull request au nom de l'agent : une personne peut alors l'approuver.
+name: proposer
+on:
+  push:
+    branches: ['proposition/**']
+
+permissions:
+  contents: read
+
+jobs:
+  proposer:
+    runs-on: ubuntu-latest
+    steps:
+      # Application GitHub des agents, distincte du robot de validation
+      - uses: actions/create-github-app-token@v2
+        id: agent
+        with:
+          app-id: ${{ vars.AGENT_APP_ID }}
+          private-key: ${{ secrets.AGENT_APP_KEY }}
+      - uses: actions/checkout@v4
+      - name: Ouvrir la proposition
+        env:
+          GH_TOKEN: ${{ steps.agent.outputs.token }}
+        run: |
+          existing=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$GITHUB_REF_NAME" --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then echo "Pull request #$existing déjà ouverte"; exit 0; fi
+          gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$GITHUB_REF_NAME" \
+            --title "$(git log -1 --format=%s)" --body "Proposition à relire page par page, avec ses passages cités."

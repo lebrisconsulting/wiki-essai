@@ -1,0 +1,18 @@
+name: memoire-projet
+version: "0.1"
+core: "0.1"
+description: Ce qu'une équipe veut retenir de ses échanges sur un projet.
+types: [Information]
+properties:
+  - name: echeance
+    description: Date prévue, au format AAAA-MM-JJ.
+    domain: [Information, Decision]
+    cardinality: one
+  - name: responsable
+    description: Personne ou équipe qui en a la charge.
+    domain: [Information, Decision]
+    cardinality: one
+  - name: avancement
+    description: État actuel, en quelques mots.
+    domain: [Information, Decision]
+    cardinality: one

@@ -1,0 +1,31 @@
+# Contrôle chaque proposition. À rendre obligatoire dans les règles de `main`.
+name: controle
+on: pull_request
+
+permissions:
+  contents: read
+
+env:
+  WIKIIA: git+https://github.com/lebrisconsulting/wikiIA@53be3c05dbe0a1a95ae8ce78c3de8d4943ca82bb
+
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "wikiia[lokf] @ $WIKIIA"
+      - run: wikiia check knowledge --packs packs --lokf
+      - name: Refuser une validation fabriquée
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/base" "$(git merge-base "$BASE" HEAD)"
+          wikiia guard "$RUNNER_TEMP/base/knowledge" knowledge
+      - name: Refuser une contradiction née de la fusion
+        run: wikiia check-merge knowledge --base "origin/$GITHUB_BASE_REF"

@@ -1,0 +1,10 @@
+id: https://example.org/wikiia/packs/memoire-projet
+name: pack_memoire_projet
+prefixes:
+  linkml: https://w3id.org/linkml/
+  mem: https://example.org/wikiia/packs/memoire-projet/
+default_prefix: mem
+default_range: string
+imports: [linkml:types, core]
+classes:
+  Information: {is_a: Entity, class_uri: mem:Information}

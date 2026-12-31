@@ -1,0 +1,12 @@
+id: https://example.org/wikiia/packs/exigences
+name: pack_exigences
+prefixes:
+  linkml: https://w3id.org/linkml/
+  exi: https://example.org/wikiia/packs/exigences/
+default_prefix: exi
+default_range: string
+imports: [linkml:types, core]
+classes:
+  Exigence: {is_a: Entity, class_uri: exi:Exigence}
+  # `Service` existe déjà dans LOKF : le nom doit rester distinct
+  ServiceRendu: {is_a: Entity, class_uri: exi:ServiceRendu}

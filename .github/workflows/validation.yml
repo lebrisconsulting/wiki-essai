@@ -1,0 +1,49 @@
+# Après la fusion, recopie l'approbation dans `verified`. Lancé depuis `main` seulement.
+name: validation
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency: validation
+
+env:
+  WIKIIA: git+https://github.com/lebrisconsulting/wikiIA@53be3c05dbe0a1a95ae8ce78c3de8d4943ca82bb
+
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    steps:
+      # Application GitHub dédiée : elle seule peut écrire sur `main` sans pull request
+      - uses: actions/create-github-app-token@v2
+        id: robot
+        with:
+          app-id: ${{ vars.VALIDATION_APP_ID }}
+          private-key: ${{ secrets.VALIDATION_APP_KEY }}
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+          token: ${{ steps.robot.outputs.token }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "wikiia @ $WIKIIA"
+      - name: Inscrire l'approbation
+        env:
+          GH_TOKEN: ${{ steps.robot.outputs.token }}
+        run: |
+          number=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq '.[0].number // empty')
+          if [ -z "$number" ]; then echo "Pas de pull request : rien à valider"; exit 0; fi
+          git fetch origin "pull/$number/head"
+          # Une contradiction née de la fusion fait échouer ce travail, après l'écriture du reste
+          failed=0
+          wikiia record knowledge --repo "$GITHUB_REPOSITORY" --commit "$GITHUB_SHA" || failed=1
+          if git diff --quiet; then exit $failed; fi
+          git config user.name "robot-validation"
+          git config user.email "robot-validation@users.noreply.github.com"
+          git commit -am "Validation : pull request #$number"
+          git push origin HEAD:main
+          exit $failed

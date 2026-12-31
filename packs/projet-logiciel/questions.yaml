@@ -1,0 +1,8 @@
+- id: Q1
+  question: Quels tickets sont corrigés au 30 décembre 2026 ?
+  entity_type: Ticket
+  property: corrige
+  as_of: 2026-12-30
+  expected:
+    logiciel/TK-9: {logiciel/api-paiement: covered}
+    logiciel/TK-12: not_covered

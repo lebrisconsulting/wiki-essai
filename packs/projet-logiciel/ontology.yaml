@@ -1,0 +1,11 @@
+id: https://example.org/wikiia/packs/projet-logiciel
+name: pack_projet_logiciel
+prefixes:
+  linkml: https://w3id.org/linkml/
+  log: https://example.org/wikiia/packs/projet-logiciel/
+default_prefix: log
+default_range: string
+imports: [linkml:types, core]
+classes:
+  Composant: {is_a: Entity, class_uri: log:Composant}
+  Ticket: {is_a: Entity, class_uri: log:Ticket}
